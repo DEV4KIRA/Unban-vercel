@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service de Deban WhatsApp | KIRA TECH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Les styles restent inchangés */
+        :root {
+            --whatsapp-green: #25D366;
+            --whatsapp-dark-green: #075E54;
+            --whatsapp-teal: #128C7E;
+            --light: #ffffff;
+            --dark: #0a1e2b;
+            --accent: #34B7F1;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f5f9f5, #e0f0e0);
+            color: var(--dark);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Arrière-plan professionnel 3D */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.08;
+            filter: blur(60px);
+        }
+
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--whatsapp-green);
+            top: -100px;
+            left: -100px;
+        }
+
+        .shape-2 {
+            width: 500px;
+            height: 500px;
+            background: var(--whatsapp-teal);
+            bottom: -150px;
+            right: -150px;
+        }
+
+        .shape-3 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            top: 50%;
+            left: 30%;
+        }
+
+        /* Conteneur principal */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Carte de profil 3D améliorée */
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transform: perspective(1000px) rotateX(0deg) translateY(0);
+            z-index: 1;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--whatsapp-green), var(--whatsapp-teal));
+        }
+
+        .profile-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(37, 211, 102, 0.1) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+        }
+
+        .profile-card:hover {
+            transform: perspective(1000px) rotateX(5deg) translateY(-10px);
+            box-shadow: 0 20px 40px rgba(37, 211, 102, 0.2);
+        }
+
+        .profile-img-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-img-container::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--whatsapp-green), var(--whatsapp-teal));
+            z-index: 0;
+            opacity: 0.5;
+            transition: var(--transition);
+        }
+
+        .profile-card:hover .profile-img {
+            transform: scale(1.05);
+        }
+
+        .profile-card:hover .profile-img-container::before {
+            transform: scale(1.1);
+            opacity: 0.7;
+        }
+
+        .profile-name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--whatsapp-dark-green);
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .profile-title {
+            font-size: 1.3rem;
+            color: var(--whatsapp-teal);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .profile-description {
+            color: #555;
+            line-height: 1.6;
+            max-width: 500px;
+            margin: 0 auto 25px;
+        }
+
+        /* Section de comparaison 3D */
+        .comparison-section {
+            width: 100%;
+            margin: 40px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .comparison-title {
+            font-size: 2rem;
+            color: var(--whatsapp-dark-green);
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        .comparison-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--whatsapp-green), var(--whatsapp-teal));
+            border-radius: 2px;
+        }
+
+        .comparison-images {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .image-container {
+            perspective: 1200px;
+            width: 280px;
+            position: relative;
+        }
+
+        .comparison-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            transform-style: preserve-3d;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .image-container:hover .comparison-img {
+            transform: rotateY(10deg) scale(1.03);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .image-label {
+            margin-top: 20px;
+            font-weight: 600;
+            color: var(--whatsapp-dark-green);
+            font-size: 1.1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .image-label::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--whatsapp-green);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .image-container:hover .image-label::after {
+            transform: scaleX(1);
+        }
+
+        /* Boutons d'action 3D améliorés */
+        .action-buttons {
+            display: flex;
+            gap: 25px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 16px 35px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transform: perspective(500px) translateZ(0);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, var(--whatsapp-green), var(--whatsapp-teal));
+            color: white;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: perspective(500px) translateZ(20px);
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-whatsapp::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.6s;
+        }
+
+        .btn-whatsapp:hover::before {
+            left: 100%;
+        }
+
+        .btn-menu {
+            background: white;
+            color: var(--whatsapp-dark-green);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-menu:hover {
+            transform: perspective(500px) translateZ(10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Menu déroulant 3D professionnel */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+            perspective: 1000px;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+            transform-style: preserve-3d;
+            transform: perspective(800px) rotateX(-10deg);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            opacity: 0;
+            bottom: 100%;
+            left: 50%;
+            transform-origin: bottom;
+            margin-bottom: 15px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+            opacity: 1;
+            transform: perspective(800px) rotateX(0);
+        }
+
+        .dropdown-content a {
+            color: var(--whatsapp-dark-green);
+            padding: 14px 20px;
+            text-decoration: none;
+            display: block;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            font-size: 0.95rem;
+        }
+
+        .dropdown-content a:first-child {
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            border-bottom: none;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(37, 211, 102, 0.1);
+            padding-left: 25px;
+            color: var(--whatsapp-teal);
+        }
+
+        .dropdown-content a i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Pied de page professionnel */
+        .footer {
+            width: 100%;
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(5px);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .footer p {
+            color: var(--whatsapp-dark-green);
+            font-size: 0.95rem;
+        }
+
+        .footer a {
+            color: var(--whatsapp-green);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .footer a:hover {
+            color: var(--whatsapp-teal);
+            text-decoration: underline;
+        }
+
+        /* Icône WhatsApp flottante */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--whatsapp-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            z-index: 100;
+            transition: var(--transition);
+            transform: perspective(500px) translateZ(0);
+        }
+
+        .floating-whatsapp:hover {
+            transform: perspective(500px) translateZ(20px) scale(1.1);
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        .floating-whatsapp i {
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        /* Design responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            .profile-card {
+                padding: 30px 20px;
+            }
+            
+            .profile-name {
+                font-size: 1.8rem;
+            }
+            
+            .comparison-images {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                width: 100%;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .dropdown-content {
+                left: 0;
+                right: 0;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .floating-whatsapp {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Arrière-plan professionnel 3D -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Carte de profil 3D améliorée -->
+        <div class="profile-card">
+            <div class="profile-img-container">
+                <img src="https://img.hazex.workers.dev/?prompt=Animeboy%20background%20kira%20computer%20science&random=17%22" alt="𝐃𝐞𝐯 𝐊𝐢𝐫𝐚" class="profile-img">
+            </div>
+            <h1 class="profile-name">𝐃𝐞𝐯 𝐊𝐢𝐫𝐚</h1>
+            <p class="profile-title">Spécialiste du Deban WhatsApp</p>
+            <p class="profile-description">Approuvé par des centaines de clients satisfaits dans le monde entier avec un historique prouvé de récupérations de comptes réussies.</p>
+        </div>
+
+        <!-- Section de comparaison 3D -->
+        <div class="comparison-section">
+            <h2 class="comparison-title">Avant & Après</h2>
+            <div class="comparison-images">
+                <div class="image-container">
+                    <img src="https://files.catbox.moe/i66vcg.jpg" alt="Compte WhatsApp banni" class="comparison-img">
+                    <p class="image-label">Compte Banni</p>
+                </div>
+                <div class="image-container">
+                    <img src="https://files.catbox.moe/rnaucn.png" alt="Compte WhatsApp récupéré" class="comparison-img">
+                    <p class="image-label">Compte Récupéré</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Boutons d'action 3D améliorés -->
+        <div class="action-buttons">
+            <a href="text.html" 
+               target="_blank" 
+               class="btn btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> PLUS
+            </a>
+            
+            <div class="dropdown">
+                <button class="btn btn-menu">
+                    <i class="fas fa-bars"></i> Menu
+                </button>
+                <div class="dropdown-content">
+                    <a href="support.html">
+                        <i class="fas fa-headset"></i> Support
+                    </a>
+                    <a href="help.html">
+                        <i class="fas fa-question-circle"></i> Centre d'Aide
+                    </a>
+                    <a href="date.html" target="_blank">
+                        <i class="fas fa-users"></i> WhatsAppBOTZ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pied de page professionnel -->
+    <div class="footer">
+        <p>©2025 Propulsé par <strong>KIRA TECH</strong> | 
+           <a href="https://chat.whatsapp.com/ENyALubROk44B4k13xd2VE?mode=gi_t" target="_blank">Rejoignez Notre Communauté</a>
+        </p>
+    </div>
+
+    <!-- Bouton WhatsApp flottant -->
+    <a href="https://wa.me/+24107964144?text=Bonjour_𝐃𝐞𝐯 𝐊𝐢𝐫𝐚%20je%20viens%20de%20votre%20site%20web%20je%20voudrais%20demander%20combien%20vous%20demandez%20pour%20récupérer%20mon%20compte%20WhatsApp%20banni%20s'il%20vous%20plaît%20*combien*%20🙏" class="floating-whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Effet 3D amélioré au défilement
+        document.addEventListener('scroll', () => {
+            const scrollPosition = window.scrollY;
+            const card = document.querySelector('.profile-card');
+            const rotation = scrollPosition / 100;
+            const translateY = Math.min(scrollPosition / 10, 20);
+            
+            card.style.transform = `perspective(1000px) rotateX(${rotation}deg) translateY(${translateY}px)`;
+        });
+
+        // Animation d'apparition fluide pour les éléments
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Anime les éléments au défilement
+        document.querySelectorAll('.profile-card, .comparison-section, .action-buttons').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
